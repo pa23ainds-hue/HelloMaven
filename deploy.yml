@@ -1,0 +1,10 @@
+---
+- name: Deploy Maven Artifact
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Copy JAR to deployment folder
+      copy:
+        src: "/home/pawan/HelloMaven/target/HelloMaven-1.0-SNAPSHOT.jar"
+        dest: "/opt/deployment/HelloMaven.jar"
